@@ -540,6 +540,85 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+/* ✨ 魔法光晕 */
+.card {
+  animation: rise 1s ease both, magicGlow 7s ease-in-out infinite;
+}
+
+.bd {
+  animation: magicGlow 7s ease-in-out infinite;
+}
+
+@keyframes magicGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(180,160,255,.12),
+      0 0 25px rgba(255,190,220,.08);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(190,160,255,.35),
+      0 0 42px rgba(255,205,140,.2);
+  }
+}
+
+/* 🌸 花瓣左右摇曳 */
+.petals .petal {
+  animation-name: fallSway;
+  will-change: transform;
+}
+
+@keyframes fallSway {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(25px, 25vh, 0) rotate(90deg);
+  }
+  50% {
+    transform: translate3d(-20px, 50vh, 0) rotate(180deg);
+  }
+  75% {
+    transform: translate3d(25px, 75vh, 0) rotate(270deg);
+  }
+  100% {
+    transform: translate3d(-10px, 110vh, 0) rotate(360deg);
+  }
+}
+
+/* ✨ 生日卡片开启时的星光粒子 */
+.magic-particle {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  color: #ffe3a3;
+  font-size: 18px;
+  text-shadow: 0 0 12px #ffb8e2, 0 0 22px #b9aaff;
+  animation: particleBurst 1.4s ease-out forwards;
+}
+
+@keyframes particleBurst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(.3) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(180deg);
+  }
+}
+
+/* 尊重系统的减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .bd,
+  .petals .petal {
+    animation: none !important;
+  }
+}
 </style>
 </head>
 
@@ -724,6 +803,50 @@ setInterval(() => {
 
         petals.appendChild(petal);
     }
+}
+// ✨ 生日卡片开启时释放魔法粒子
+const birthdayCard = document.querySelector(".bd");
+
+if (birthdayCard) {
+    birthdayCard.addEventListener("toggle", () => {
+        if (!birthdayCard.open) return;
+
+        const rect = birthdayCard.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + 75;
+
+        const stars = ["✦", "✧", "✨", "⋆"];
+
+        for (let i = 0; i < 22; i++) {
+            const particle = document.createElement("span");
+
+            particle.className = "magic-particle";
+            particle.textContent =
+                stars[Math.floor(Math.random() * stars.length)];
+
+            particle.style.left = centerX + "px";
+            particle.style.top = centerY + "px";
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 55 + Math.random() * 115;
+
+            particle.style.setProperty(
+                "--dx",
+                Math.cos(angle) * distance + "px"
+            );
+
+            particle.style.setProperty(
+                "--dy",
+                Math.sin(angle) * distance + "px"
+            );
+
+            document.body.appendChild(particle);
+
+            particle.addEventListener("animationend", () => {
+                particle.remove();
+            });
+        }
+    });
 }
 })();
 // 结束脚本
