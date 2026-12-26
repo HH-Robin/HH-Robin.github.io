@@ -547,10 +547,20 @@ body::after {
   }
 
   // 立即启动
-  tick();
+try {
+    tick();
+} catch (error) {
+    console.error("倒计时或时钟初始化失败：", error);
+}
 
-  // 每秒更新
-  setInterval(tick, 1000);
+// 每秒更新
+setInterval(() => {
+    try {
+        tick();
+    } catch (error) {
+        console.error("时钟更新失败：", error);
+    }
+}, 1000);
 
   // 花瓣动画
   const petals = document.getElementById("petals");
