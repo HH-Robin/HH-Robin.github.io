@@ -493,68 +493,69 @@ body::after {
 </main>
 
 <script>
-// 阿米娅生日倒计时：12月23日
-function tick() {
-  const now = new Date();
-  let year = now.getFullYear();
+(() => {
 
-  let birthday = new Date(year, 11, 23, 0, 0, 0);
+  // 阿米娅生日倒计时：12月23日
+  function tick() {
+    const now = new Date();
 
-  if (now >= birthday) {
-    year++;
-    birthday = new Date(year, 11, 23, 0, 0, 0);
+    let year = now.getFullYear();
+
+    let birthday = new Date(year, 11, 23, 0, 0, 0);
+
+    if (now >= birthday) {
+      birthday = new Date(year + 1, 11, 23, 0, 0, 0);
+    }
+
+    const remaining = Math.max(
+      0,
+      Math.floor((birthday.getTime() - now.getTime()) / 1000)
+    );
+
+    const days = Math.floor(remaining / 86400);
+    const hours = Math.floor(remaining / 3600) % 24;
+    const minutes = Math.floor(remaining / 60) % 60;
+    const secs = remaining % 60;
+
+    // 更新倒计时
+    document.getElementById("d").textContent =
+      String(days).padStart(3, "0");
+
+    document.getElementById("h").textContent =
+      String(hours).padStart(2, "0");
+
+    document.getElementById("m").textContent =
+      String(minutes).padStart(2, "0");
+
+    document.getElementById("s").textContent =
+      String(secs).padStart(2, "0");
+
+    // 更新时钟
+    const t =
+      now.getHours() * 3600 +
+      now.getMinutes() * 60 +
+      now.getSeconds();
+
+    document.getElementById("hh").style.transform =
+      `rotate(${(t / 120) % 360}deg)`;
+
+    document.getElementById("mh").style.transform =
+      `rotate(${(t / 10) % 360}deg)`;
+
+    document.getElementById("sh").style.transform =
+      `rotate(${(t * 6) % 360}deg)`;
   }
 
-  let seconds = Math.max(
-    0,
-    Math.floor((birthday - now) / 1000)
-  );
+  // 立即启动
+  tick();
 
-  const days = Math.floor(seconds / 86400);
-  const hours = Math.floor(seconds / 3600) % 24;
-  const minutes = Math.floor(seconds / 60) % 60;
-  const secs = seconds % 60;
+  // 每秒更新
+  setInterval(tick, 1000);
 
-  document.getElementById("d").textContent =
-    String(days).padStart(3, "0");
+  // 花瓣动画
+  const petals = document.getElementById("petals");
 
-  document.getElementById("h").textContent =
-    String(hours).padStart(2, "0");
+  const symbols = ["🌸", "✦", "🌷", "✨"];
 
-  document.getElementById("m").textContent =
-    String(minutes).padStart(2, "0");
-
-  document.getElementById("s").textContent =
-    String(secs).padStart(2, "0");
-
-  const t =
-    now.getHours() * 3600 +
-    now.getMinutes() * 60 +
-    now.getSeconds();
-
-  document.getElementById("hh").style.transform =
-    `rotate(${(t / 120) % 360}deg)`;
-
-  document.getElementById("mh").style.transform =
-    `rotate(${(t / 10) % 360}deg)`;
-
-  document.getElementById("sh").style.transform =
-    `rotate(${t * 6}deg)`;
-}
-
-tick();
-setInterval(tick, 1000);
-
-// 花瓣生成
-const petals = document.getElementById("petals");
-
-const symbols = ["🌸", "✦", "🌷", "✨"];
-
-for (let i = 0; i < 18; i++) {
-  const petal = document.createElement("i");
-
-  petal.textContent =
-    symbols[Math.floor(Math.random() * symbols.length)];
-
-  petal.style.left = Math.random() * 100 + "vw";
-  petal.style
+  if (petals) {
+    for (let i = 0; i < 18; i++) {
