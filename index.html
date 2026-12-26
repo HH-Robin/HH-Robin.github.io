@@ -611,7 +611,8 @@ body::after {
   }
 }
 
-/* ✨ 星辰魔法阵 */
+
+/* ✨ 星辰魔法阵·升级版 */
 .magic-circle {
   position: relative;
   width: 190px;
@@ -619,9 +620,10 @@ body::after {
   margin: 20px auto 25px;
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 0 8px rgba(190,160,255,.45));
+  filter: drop-shadow(0 0 9px rgba(190,160,255,.5));
 }
 
+/* 所有圆环 */
 .magic-ring {
   position: absolute;
   inset: 0;
@@ -629,18 +631,20 @@ body::after {
   border: 1px solid rgba(210,190,255,.7);
 }
 
+/* 外层星轨 */
 .ring-outer {
-  border-style: dashed;
-  animation: magicRotate 24s linear infinite;
+  border: 1px dashed rgba(220,200,255,.8);
+  box-shadow: 0 0 5px rgba(190,160,255,.25);
+  animation: magicRotate 30s linear infinite;
 }
 
+/* 中层金色星轨 */
 .ring-middle {
   inset: 15px;
-  border: 1px solid rgba(255,220,170,.8);
+  border: 1px solid rgba(255,220,170,.85);
   background: repeating-conic-gradient(
-    from 0deg,
     transparent 0deg 28deg,
-    rgba(210,190,255,.65) 29deg 30deg
+    rgba(220,190,255,.7) 29deg 30deg
   );
   -webkit-mask: radial-gradient(
     transparent 63%,
@@ -652,29 +656,51 @@ body::after {
     #000 64% 65%,
     transparent 66%
   );
-  animation: magicRotate 18s linear infinite reverse;
+  animation: magicRotate 22s linear infinite reverse;
 }
 
+/* 内层菱形 */
 .ring-inner {
   inset: 43px;
-  border: 1px double rgba(255,225,180,.85);
+  border: 1px double rgba(255,225,180,.9);
   transform: rotate(45deg);
   border-radius: 18px;
+  box-shadow: 0 0 8px rgba(255,220,170,.25);
 }
 
+/* 中心星辰 */
 .magic-core {
   color: #ffe5b0;
   font-size: 38px;
   text-shadow:
     0 0 10px #d7b7ff,
     0 0 25px #a98bff;
+  animation: starBreath 3s ease-in-out infinite;
 }
 
+/* 中心星辰呼吸 */
+@keyframes starBreath {
+  0%, 100% {
+    opacity: .8;
+    transform: scale(.92);
+    text-shadow: 0 0 8px #d7b7ff;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+    text-shadow:
+      0 0 12px #ffe5b0,
+      0 0 28px #a98bff;
+  }
+}
+
+/* 圆环旋转 */
 @keyframes magicRotate {
   to {
     transform: rotate(360deg);
   }
 }
+
 /* 尊重系统的减少动态效果设置 */
 @media (prefers-reduced-motion: reduce) {
   .card,
