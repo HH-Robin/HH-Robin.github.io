@@ -447,6 +447,75 @@ body::after {
   }
 }
 
+/* ✨ 四方星辰符文 */
+
+/* 四个方位的符号 */
+.magic-circle::before,
+.magic-circle::after,
+.ring-inner::before,
+.ring-inner::after {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #ffe5b0;
+  font-size: 15px;
+  text-shadow: 0 0 8px #c9a8ff;
+  pointer-events: none;
+}
+
+/* 上方：星辰 */
+.magic-circle::before {
+  content: "✦";
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 下方：太阳 */
+.magic-circle::after {
+  content: "☼";
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 左方：月亮 */
+.ring-inner::before {
+  content: "☾";
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* 右方：星芒 */
+.ring-inner::after {
+  content: "✧";
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* ✨ 外圈细密星辰刻度 */
+.magic-circle {
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 14deg,
+    rgba(255, 220, 170, .7) 14.5deg 15deg
+  );
+
+  -webkit-mask: radial-gradient(
+    transparent 0% 91%,
+    #000 92% 94%,
+    transparent 95%
+  );
+
+  mask: radial-gradient(
+    transparent 0% 91%,
+    #000 92% 94%,
+    transparent 95%
+  );
+}
+
 /* 尊重系统的减少动态效果设置 */
 @media (prefers-reduced-motion: reduce) {
   .title,
