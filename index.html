@@ -497,23 +497,12 @@ body::after {
 
 /* ✨ 外圈细密星辰刻度 */
 .magic-circle {
-  background: repeating-conic-gradient(
-    from 0deg,
-    transparent 0deg 14deg,
-    rgba(255, 220, 170, .7) 14.5deg 15deg
-  );
+  background: none;
+}
 
-  -webkit-mask: radial-gradient(
-    transparent 0% 91%,
-    #000 92% 94%,
-    transparent 95%
-  );
-
-  mask: radial-gradient(
-    transparent 0% 91%,
-    #000 92% 94%,
-    transparent 95%
-  );
+.magic-circle::before,
+.magic-circle::after {
+  z-index: 2;
 }
 
 /* 尊重系统的减少动态效果设置 */
