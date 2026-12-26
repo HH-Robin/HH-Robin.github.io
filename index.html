@@ -542,11 +542,11 @@ body::after {
 }
 /* ✨ 魔法光晕 */
 .card {
-  animation: rise 1s ease both, magicGlow 7s ease-in-out infinite;
+  animation: rise 1s ease both, magicGlow 12s ease-in-out infinite;
 }
 
 .bd {
-  animation: magicGlow 7s ease-in-out infinite;
+  animation: magicGlow 12s ease-in-out infinite;
 }
 
 @keyframes magicGlow {
@@ -817,7 +817,7 @@ if (birthdayCard) {
 
         const stars = ["✦", "✧", "✨", "⋆"];
 
-        for (let i = 0; i < 22; i++) {
+        for (let i = 0; i < 12; i++) {
             const particle = document.createElement("span");
 
             particle.className = "magic-particle";
