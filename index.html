@@ -327,7 +327,137 @@ body::after {
   letter-spacing: 2px;
   margin-top: 27px;
 }
+/* =================================
+   ✦ CELESTIAL MAGIC EFFECTS ✦
+   ================================= */
 
+/* 星辰呼吸 */
+@keyframes starBreath {
+  0%, 100% {
+    opacity: .45;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: .9;
+    filter: brightness(1.5);
+  }
+}
+
+/* 魔法光晕 */
+@keyframes magicAura {
+  0%, 100% {
+    box-shadow:
+      0 0 18px rgba(160,150,255,.18),
+      0 0 35px rgba(255,160,220,.08);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(160,150,255,.38),
+      0 0 55px rgba(255,160,220,.2);
+  }
+}
+
+/* 标题魔力 */
+@keyframes titleMagic {
+  0%, 100% {
+    text-shadow:
+      0 0 12px #ff9fd0,
+      0 0 30px #8c9fff;
+  }
+  50% {
+    text-shadow:
+      0 0 18px #ffc5e8,
+      0 0 42px #a99aff,
+      0 0 65px rgba(139,155,255,.6);
+  }
+}
+
+/* 星光闪烁 */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* 主标题 */
+.title {
+  animation:
+    float 4s ease-in-out infinite,
+    titleMagic 3s ease-in-out infinite;
+}
+
+/* 顶部装饰 */
+.ornament {
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+/* 普通卡片 */
+.card {
+  animation:
+    rise 1s ease both,
+    magicAura 5s ease-in-out infinite;
+}
+
+/* 生日卡片 */
+.bd {
+  animation: magicAura 4s ease-in-out infinite;
+}
+
+/* 生日卡片标题 */
+.bd summary {
+  text-shadow: 0 0 12px rgba(255,211,110,.3);
+}
+
+/* X按钮魔法光晕 */
+.btn {
+  position: relative;
+  overflow: hidden;
+  animation: magicAura 4s ease-in-out infinite;
+}
+
+/* 按钮流光 */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.45),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: buttonShine 5s ease-in-out infinite;
+}
+
+@keyframes buttonShine {
+  0%, 65% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+/* 尊重系统的减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .ornament,
+  .card,
+  .bd,
+  .btn,
+  .btn::before {
+    animation: none !important;
+  }
+}
 /* 飘落花瓣 */
 .petals {
   position: fixed;
