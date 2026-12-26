@@ -329,7 +329,17 @@ body::after {
 }
 
 /* 飘落花瓣 */
-.petals i {
+.petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.petals .petal {
   position: fixed;
   top: -30px;
   pointer-events: none;
@@ -337,6 +347,7 @@ body::after {
   font-style: normal;
   animation: fall linear infinite;
   opacity: .8;
+  will-change: transform;
 }
 
 /* 动画 */
