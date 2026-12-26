@@ -1,20 +1,12 @@
-<style>
-body{margin:0;min-height:100vh;background:#141a3c;color:#fff}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(10,14,45,.25),rgba(20,15,50,.7)),url("https://github.com/user-attachments/assets/541a47cb-202e-425e-96f5-fc1e66160592") 53% center/cover}
-.markdown-body{color:#fff;text-align:center;max-width:420px;margin:0 auto!important;padding:45vh 20px 40px}
-.markdown-body>h1:first-child{display:none}
-.title{font-size:34px;font-weight:bold;text-shadow:0 0 12px #ff9fd0,0 0 30px #9fb4ff;animation:float 4s ease-in-out infinite}
-.card{background:rgba(20,22,60,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:18px;margin:16px 0;animation:rise 1.2s both}
-.btn{display:block;background:linear-gradient(90deg,#ffb3d9,#b7c4ff);color:#1c1c50!important;border-radius:99px;padding:13px;font-weight:bold;animation:glow 2s infinite alternate}
-.fx i{position:fixed;top:-5%;font-style:normal;pointer-events:none;animation:fall 9s linear infinite}
-@keyframes fall{to{transform:translate(60px,115vh) rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-@keyframes glow{to{box-shadow:0 0 24px #ffb3d9}}
-</style>
-<div class="fx"><i style="left:8%">🌸</i><i style="left:27%;animation-delay:3s">✨</i><i style="left:48%;animation-delay:6s">🌸</i><i style="left:68%;animation-delay:1.5s">🦋</i><i style="left:86%;animation-delay:4.5s">🌸</i></div>
-<div class="title">Celestial Reverie 🌙</div>
-<p>A little magic blooming under the stars</p>
-<div class="card"><b>About Me</b><br>I love Arknights!<br>Feel free to say hi and be friends.</div>
-<div class="card"><b>Favorite</b><br>🐰 Amiya</div>
-<a class="btn" href="https://x.com/MikeMillerobin">Follow me on X</a>
+<style> body{margin:0;min-height:100vh;background:#141a3c;color:#fff} body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(10,14,45,.25),rgba(20,15,50,.7)),url("https://github.com/user-attachments/assets/541a47cb-202e-425e-96f5-fc1e66160592") 53% center/cover} .markdown-body{color:#fff;text-align:center;max-width:420px;margin:0 auto!important;padding:45vh 20px 40px} .markdown-body>h1:first-child{display:none} .title{font-size:34px;font-weight:bold;text-shadow:0 0 12px #ff9fd0,0 0 30px #9fb4ff;animation:float 4s ease-in-out infinite} .card{background:rgba(20,22,60,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:18px;margin:16px 0;animation:rise 1.2s both} .btn{display:block;background:linear-gradient(90deg,#ffb3d9,#b7c4ff);color:#1c1c50!important;border-radius:99px;padding:13px;font-weight:bold;animation:glow 2s infinite alternate} .fx i{position:fixed;top:-5%;font-style:normal;pointer-events:none;z-index:9;animation:fall 9s linear infinite} .bd{margin:24px 0;border:2px solid #e8c77a;border-radius:24px;background:linear-gradient(160deg,#0b0f35,#1e1b5e);box-shadow:0 0 25px rgba(232,199,122,.5);overflow:hidden} .bd summary{cursor:pointer;list-style:none;padding:18px;color:#ffe3a3;font-weight:bold;letter-spacing:2px;animation:shine 2s infinite alternate} .bd summary::-webkit-details-marker{display:none} .bd[open] .in{animation:open 1.2s ease both} .in{padding:0 14px 20px} .in img{width:100%;border-radius:16px;border:1px solid #e8c77a} .clock{position:relative;width:200px;height:200px;margin:22px auto;border-radius:50%;border:6px double #e8c77a;background:radial-gradient(#2b2a78,#090c28);box-shadow:0 0 30px #6f7dff,inset 0 0 25px #000} .clock::before{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-conic-gradient(from -1deg,#e8c77a 0 2deg,transparent 2deg 30deg);-webkit-mask:radial-gradient(transparent 62%,#000 63%);mask:radial-gradient(transparent 62%,#000 63%)} .clock b{position:absolute;color:#ffe3a3;font-family:serif;transform:translate(-50%,-50%)} .clock i{position:absolute;left:50%;bottom:50%;transform-origin:bottom;border-radius:4px;transition:transform .2s cubic-bezier(.4,2.4,.6,.8)} #hh{width:6px;height:46px;margin-left:-3px;background:#fff} #mh{width:4px;height:66px;margin-left:-2px;background:#b7c4ff} #sh{width:2px;height:78px;margin-left:-1px;background:#ff8fc8;box-shadow:0 0 8px #ff8fc8} .clock em{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#e8c77a} .num{display:flex;gap:8px} .num div{flex:1;border:1px solid #e8c77a;border-radius:12px;padding:10px 0;background:rgba(255,255,255,.08);font-size:11px} .num span{display:block;font-size:24px;font-family:serif;color:#ffe3a3} @keyframes fall{to{transform:translate(60px,115vh) rotate(360deg)}} @keyframes float{50%{transform:translateY(-8px)}} @keyframes rise{from{opacity:0;transform:translateY(30px)}} @keyframes glow{to{box-shadow:0 0 24px #ffb3d9}} @keyframes open{from{opacity:0;transform:perspective(600px) rotateX(-70deg);transform-origin:top;max-height:0}to{opacity:1;transform:none;transform-origin:top;max-height:900px}} @keyframes shine{to{text-shadow:0 0 16px #ffd36e}} </style>
+🌸✨🌸🦋🌸
+Celestial Reverie 🌙
+A little magic blooming under the stars
+
+About Me
+I love Arknights!
+Feel free to say hi and be friends.
+Favorite
+🐰 Amiya
+✦ Amiya's Birthday · Tap to Open ✦
+Follow me on X <script> function set(i,v){document.getElementById(i).textContent=v} function tick(){ var n=new Date(),y=n.getFullYear(); if(n>=new Date(y,11,24))y++; var l=Math.max(0,Math.floor((new Date(y,11,23)-n)/1000)); set("d",Math.floor(l/86400));set("h",Math.floor(l/3600)%24);set("m",Math.floor(l/60)%60);set("s",l%60); if(!l)set("msg","Happy Birthday, Amiya! 🎉"); var t=n.getHours()*3600+n.getMinutes()*60+n.getSeconds(); [["hh",t/120],["mh",t/10],["sh",t*6]].forEach(function(a){document.getElementById(a[0]).style.transform="rotate("+a[1]+"deg)"}); } tick();setInterval(tick,1000); </script>
