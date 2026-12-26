@@ -559,3 +559,24 @@ body::after {
 
   if (petals) {
     for (let i = 0; i < 18; i++) {
+        const petal = document.createElement("div");
+
+        petal.className = "petal";
+        petal.textContent = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (8 + Math.random() * 12) + "s";
+        petal.style.animationDelay = (Math.random() * 10) + "s";
+        petal.style.fontSize = (12 + Math.random() * 14) + "px";
+
+        petals.appendChild(petal);
+    }
+}
+
+// 结束脚本
+</script>
+
+</body>
+</html>
